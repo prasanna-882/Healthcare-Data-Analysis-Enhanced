@@ -129,10 +129,11 @@ Healthcare Analysis/
 │   └── dashboard_preview.png
 |
 ├── kaggle/
-│   └── Healthcare_Data_Analysis_Using_SQL.md
+│   ├── Healthcare Data Analysis Using SQL.md
+│   └── healthcare_data_analysis_using_sql.ipynb
 │
 ├── powerbi/
-│   └── healthcare_analysis.pbix
+│   └── Healthcare_Analysis.pbix
 │
 ├── sql/
 │   ├── 01_data_quality/
