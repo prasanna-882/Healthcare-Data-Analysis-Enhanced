@@ -1,0 +1,35 @@
+// Counts the total number of patient admissions in the dataset
+Total Admissions = COUNTROWS('healthcare_cleaned') 
+
+// Calculates the total revenue billed to all patients
+Total Billing = SUM('healthcare_cleaned'[Billing Amount]) 
+
+// Calculates the average billing amount per patient
+Average Billing = AVERAGE('healthcare_cleaned'[Billing Amount]) 
+
+
+// Calculates the number of days a patient spent in the hospital per visit
+Length of Stay = DATEDIFF( 'healthcare_cleaned'[Date of Admission], 'healthcare_cleaned'[Discharge Date], DAY ) 
+
+// Calculates the average hospital stay duration across all patients
+Average Length of Stay = AVERAGE('healthcare_cleaned'[Length of Stay]) 
+
+
+// Calculates the share of admissions for each type against the grand total
+Admission Percentage = DIVIDE( [Total Admissions], CALCULATE( [Total Admissions], ALL('healthcare_cleaned'[Admission Type]) ) ) 
+
+// Calculates how much each medical condition contributes to total billing
+Billing Percentage = DIVIDE( [Total Billing], CALCULATE( [Total Billing], ALL('healthcare_cleaned'[Medical Condition]) ) ) 
+
+// Calculates the proportion of patients using each insurance provider
+Insurance Percentage = DIVIDE( [Total Admissions], CALCULATE( [Total Admissions], ALL('healthcare_cleaned'[Insurance Provider]) ) ) 
+
+// Calculates the distribution percentage of different test result outcomes
+Test Result Percentage = DIVIDE( [Total Admissions], CALCULATE( [Total Admissions], ALL('healthcare_cleaned'[Test Results]) ) ) 
+
+
+// Groups patient ages into standard multi-year brackets for easier analysis
+Age Group = SWITCH( TRUE(), 'healthcare_cleaned'[Age] < 18, "Under 18", 'healthcare_cleaned'[Age] <= 29, "18–29", 'healthcare_cleaned'[Age] <= 39, "30–39", 'healthcare_cleaned'[Age] <= 49, "40–49", 'healthcare_cleaned'[Age] <= 59, "50–59", 'healthcare_cleaned'[Age] <= 69, "60–69", 'healthcare_cleaned'[Age] <= 79, "70–79", "80+" ) 
+
+// Standardises the admission date to the first day of its respective month for monthly reporting
+Admission Month = DATE( YEAR('healthcare_cleaned'[Date of Admission]), MONTH('healthcare_cleaned'[Date of Admission]), 1 )
