@@ -1,195 +1,177 @@
-# Healthcare Data Analysis Using SQL
+# Healthcare Data Analysis & Business Intelligence
+
+An end-to-end healthcare analytics project using Python, SQL and Power BI to analyze hospital admissions, billing patterns, medical conditions, insurance providers and patient demographics.
 
 ## Project Overview
 
-This project analyzes a synthetic healthcare dataset to explore patient demographics, medical conditions, hospital admissions, insurance coverage, billing patterns, and healthcare utilization trends.
+This project focuses on transforming raw healthcare data into meaningful business insights through data cleaning, validation, analysis, data modelling and interactive dashboard development.
 
-The goal is to demonstrate an end-to-end **data analytics workflow using SQL and Power BI**, including data cleaning, exploratory analysis, and dashboard development.
+The enhanced analysis uses Python and Pandas for data processing and Power BI for business intelligence reporting.
 
-> ⚠️ Note: The dataset is synthetic and does not represent real patient data.
+**Note:** The dataset is synthetic and does not contain real patient records.
 
----
+## Project Objectives
 
+- Clean and validate healthcare data.
+- Identify data quality issues.
+- Analyze hospital admission patterns.
+- Understand billing distribution across medical conditions.
+- Compare admission types and insurance providers.
+- Build an interactive Power BI dashboard.
+- Present findings through meaningful KPIs and visualizations.
 
-![Healthcare Dashboard](docs/dashboard_preview.png)
+## Dataset Information
 
----
+- Source: [Kaggle Healthcare Dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
+- Original records: 55,500
+- Records after cleaning: 54,860
+- Columns: 15
+- Data period: 2019–2024
 
-## Key Highlights
+## Data Cleaning & Validation – Python
 
-- Cleaned and analyzed **55,500+ healthcare records**
-- Built a structured SQL-based data pipeline in **Google BigQuery**
-- Performed data quality checks, cleaning, and transformation
-- Developed insights across:
-  - Patient demographics
-  - Medical conditions
-  - Hospital activity
-  - Billing patterns
-  - Insurance distribution
-  - Admission trends
-  - Length of stay
-- Built an interactive **Power BI dashboard**
+Developed a Python data processing pipeline using Pandas.
 
----
+Key activities:
 
-## Dataset
+- Identified and removed duplicate records.
+- Removed records containing negative billing amounts.
+- Standardized patient name capitalization.
+- Converted admission and discharge dates into datetime format.
+- Calculated Length of Stay.
+- Validated age, billing and length-of-stay values.
+- Exported the enhanced dataset for further analysis.
 
-The dataset is a publicly available **synthetic healthcare dataset from Kaggle**.
+**Cleaning results:**
 
-- ~55,500 records
-- Patient demographics, admissions, billing, and treatment data
+| Metric | Result |
+|---|---:|
+| Original records | 55,500 |
+| Final records | 54,860 |
+| Duplicate records removed | 534 |
+| Negative billing records | 108 |
+| Total records removed | 640 |
 
-🔗 **Dataset Link:**  
-[Healthcare Dataset](https://www.kaggle.com/datasets/prasad22/healthcare-dataset)
+## Data Analysis & Business KPIs
 
----
+Performed exploratory and business-focused analysis using Python.
 
-## SQL Analysis
+Key metrics:
 
-The analysis was performed in **Google BigQuery** and includes:
+- Total Admissions
+- Total Billing
+- Average Billing
+- Average Patient Age
+- Average Length of Stay
 
-- Data validation (NULLs, duplicates, anomalies)
-- Data cleaning (removed duplicates + invalid billing records)
-- Exploratory analysis across key healthcare dimensions
-- Time-based trend analysis (monthly & yearly)
-- KPI calculations for business insights
+Analysis areas:
 
----
+- Admissions by medical condition.
+- Average billing by medical condition.
+- Admissions by admission type.
+- Admissions by insurance provider.
+- Test result distribution.
+- Monthly admission trends.
 
-## Key Insights
+## Data Modelling – Star Schema
 
-- Gender distribution is nearly equal (~50/50)
-- Medical conditions are evenly distributed across categories
-- Average billing is ~\$25.5K per record
-- Length of stay averages ~15.5 days
-- Insurance providers are evenly distributed (~20% each)
-- Admission types are balanced (Emergency, Urgent, Elective)
-- Hospital activity is highly fragmented across many facilities
-- Billing trends remain stable over time
+Created a simplified Star Schema using Python.
 
----
+**Fact table:**
+- Fact_Admissions
+
+**Dimension tables:**
+- Dim_Date
+- Dim_Condition
+- Dim_Insurance
+- Dim_Medication
+- Dim_Admission_Type
+- Dim_Test_Result
+
+Exported the fact and dimension tables as CSV files for analytical modelling.
 
 ## Power BI Dashboard
 
-An interactive Power BI dashboard was built to visualize:
+Developed an interactive healthcare analytics dashboard.
 
-- Total & average billing
-- Admissions by type
-- Medical condition distribution
-- Insurance coverage breakdown
-- Hospital activity
-- Test result distribution
-- Admission & billing trends
+### Key Performance Indicators
+- Total Admissions
+- Total Billing
+- Average Billing
+- Average Patient Age
+- Average Length of Stay
 
-### Dashboard Preview
+### Visualizations
+- Admissions by Medical Condition
+- Admissions by Admission Type
+- Admissions by Insurance Provider
+- Monthly Admissions Trend
+- Admissions by Test Results
+- Average Billing by Medical Condition
 
-![Healthcare Dashboard](docs/dashboard_preview.png)
+### Interactive Filters
+- Admission Date
+- Medical Condition
+- Admission Type
 
----
+## Technology Stack
 
-## Kaggle Notebook
-
-A complete step-by-step SQL analysis is available on Kaggle:
-
-🔗 **Kaggle Notebook:**  
-[Healthcare Data Analysis Using SQL](https://www.kaggle.com/code/pranavmskrishnan/healthcare-data-analysis-using-sql)
-
-This notebook includes:
-- Data validation
-- Cleaning process
-- SQL queries
-- Business insights
-- Final conclusions
-
----
-
-## Tools & Technologies
-
-- **SQL (BigQuery)** – Data analysis & transformation
-- **Power BI** – Dashboard & visualization
-- **Kaggle** – Dataset & notebook publishing
-- **Git/GitHub** – Version control & documentation
-
----
+| Technology | Purpose |
+|---|---|
+| Python | Data processing and analysis |
+| Pandas | Data cleaning and transformation |
+| SQL | Healthcare data analysis |
+| Power BI | Dashboard development |
+| DAX | KPI calculations |
+| Git & GitHub | Version control |
 
 ## Project Structure
 
 ```text
-Healthcare Analysis/
+Healthcare-Data-Analysis/
 │
 ├── data/
 │   ├── raw/
-│   │   └── healthcare_dataset.csv
-│   │
-│   └── clean/
-│       └── healthcare_cleaned.csv
+│   ├── clean/
+│   ├── analytics/
+│   └── model/
 │
-├── docs/
-│   ├── findings.md
-│   └── dashboard_preview.png
-|
-├── kaggle/
-│   ├── Healthcare Data Analysis Using SQL.md
-│   └── healthcare_data_analysis_using_sql.ipynb
+├── python/
+│   ├── healthcare_analysis.py
+│   └── create_star_schema.py
 │
 ├── powerbi/
+│   ├── Healthcare_Analytics_Dashboard.pbix
 │   └── Healthcare_Analysis.pbix
 │
 ├── sql/
-│   ├── 01_data_quality/
-│   │   ├── 01_row_count.sql
-│   │   ├── 02_date_range.sql
-│   │   ├── 03_numeric_validation.sql
-│   │   ├── 04_categorical_validation.sql
-│   │   ├── 05_null_check.sql
-│   │   ├── 06_negative_billing.sql
-│   │   ├── 07_duplicate_check.sql
-│   │   └── 08_length_of_stay_validation.sql
-│   │
-│   ├── 02_cleaning/
-│   │   └── create_healthcare_cleaned.sql
-│   │
-│   ├── 03_analysis/
-│   │   ├── 01_patient_demographics.sql
-│   │   ├── 02_medical_conditions.sql
-│   │   ├── 03_hospital_activity.sql
-│   │   ├── 04_billing_analysis.sql
-│   │   ├── 05_insurance_analysis.sql
-│   │   ├── 06_admission_analysis.sql
-│   │   ├── 07_length_of_stay.sql
-│   │   ├── 08_test_results.sql
-│   │   ├── 09_medication_analysis.sql
-│   │   └── 10_admission_trends.sql
-│   │
-│   └── 04_dashboard/
-│       ├── kpi_metrics.sql
-│       ├── admissions_by_type.sql
-│       ├── patients_by_condition.sql
-│       ├── billing_by_condition.sql
-│       ├── hospital_activity.sql
-│       ├── insurance_distribution.sql
-│       └── test_result_distribution.sql
+│
+├── docs/
 │
 └── README.md
-
 ```
-## Conclusion
 
-This project demonstrates a complete SQL-based healthcare analytics workflow, from raw data to actionable insights and dashboard visualization.
+## Key Outcomes
 
-It highlights strong skills in:
+- Processed and validated 55,500 healthcare records.
+- Produced a clean dataset of 54,860 records.
+- Developed reusable Python data cleaning and analysis scripts.
+- Generated analytical summary datasets and Star Schema exports.
+- Built an interactive Power BI dashboard with five KPIs and multiple visualizations.
+- Identified admission and billing patterns across healthcare categories.
 
-- SQL analysis
-- Data cleaning & validation
-- Business intelligence thinking
-- Dashboard development
-- Analytical storytelling
+## Dataset & Original Project Attribution
 
---- 
+The project builds upon the original healthcare dataset and analysis by **Pranav M S Krishnan**.
 
-# Author
+Original GitHub repository:  
+https://github.com/Pranav-MSK/Healthcare-Data-Analysis
 
-- Pranav M S Krishnan
-- [@GitHub](https://github.com/Pranav-MSK)
-- [@LinkedIn](https://linkedin.com/in/pranav-msk)
+Original Kaggle analysis:  
+https://www.kaggle.com/code/pranavmskrishnan/healthcare-data-analysis-using-sql
+
+Additional Python processing, analytical outputs, data modelling and Power BI dashboard enhancements are documented in this repository.
+
 ---
+
+**Project Focus:** Healthcare Analytics | Data Cleaning | Business Intelligence | Data Visualization

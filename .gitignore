@@ -1,15 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+
 # Jupyter
 .ipynb_checkpoints/
 
-# Python
-__pycache__/
-*.pyc
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
-# OS
+# OS files
 .DS_Store
 Thumbs.db
+desktop.ini
 
-# Logs
-*.log
+# IDE
+.vscode/
 
-*.txt
+!.env.example
